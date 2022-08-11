@@ -1,78 +1,75 @@
-C:\Users\bpaxton\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs 
+**[C:\\Users\\bpaxton\\AppData\\Local\\Packages\\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\\LocalState\\rootfs]{.underline}**
 
- 
+**[Ubuntu for windows path]{.underline}**
 
-Ubuntu for windows path 
+**[https://docs.microsoft.com/en-us/windows/wsl/reference]{.underline}**
 
-https://docs.microsoft.com/en-us/windows/wsl/reference 
+[\\\\wsl\$\\Ubuntu\\home\\bpaxton](file:///\\wsl$\Ubuntu\home\bpaxton)
 
-\\wsl$\Ubuntu\home\bpaxton 
+C:\\Users\\bpaxton\\AppData\\Local\\Microsoft\\WindowsApps\\ubuntu.exe
 
-C:\Users\bpaxton\AppData\Local\Microsoft\WindowsApps\ubuntu.exe 
+wsl.exe \--distribution Ubuntu
 
-wsl.exe --distribution Ubuntu 
+###   Check time 
+      - echo %date% %time% & tzutil /g
 
-CMD 
+    -  output = "Central Standard Time"
 
-Check time echo %date% %time% & tzutil /g 
+###   Force delete
 
-“Central Standard Time” 
+    -   **RMDIR /S /Q**
 
-Force delete 
+###    Change TimeZone
 
-RMDIR /S /Q 
+    -   check timezone tzutil /g
 
-Change TimeZone 
+    -   list timezones tzutil /l
 
-check timezone   tzutil /g 
+    -   set timezone tzutil /s
 
-list timezones tzutil /l 
+###  Create symbolic link
 
-set timezone tzutil /s 
+    -   mklink /D \"E:\\Path\\newFolder\" \"F:\\folderIwantToLinkFrom\"
 
-Create symbolic link 
+###    Get WIFI password
 
-mklink /D "E:\Path\newFolder" "F:\folderIwantToLinkFrom" 
+    -   netsh wlan show profile ALLO1D67CF_5G key=clear
 
-Get WIFI password 
+-   Power saver:\
+    powercfg -duplicatescheme a1841308-3541-4fab-bc81-f71556f20b4a
 
-netsh wlan show profile ALLO1D67CF_5G key=clear 
+-   Balanced:\
+    powercfg -duplicatescheme 381b4222-f694-41f0-9685-ff5bb260df2e
 
-Power saver: 
-powercfg -duplicatescheme a1841308-3541-4fab-bc81-f71556f20b4a 
+-   High Performance:\
+    powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 
-Balanced: 
-powercfg -duplicatescheme 381b4222-f694-41f0-9685-ff5bb260df2e 
+-   Ultimate Performance (available since Windows 10 April 2018
+    Update):\
+    powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
 
-High Performance: 
-powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 
+-change timeout
 
-Ultimate Performance (available since Windows 10 April 2018 Update): 
-powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 
+### You can enter the below commands to do so, the equivalent of setting
+them to never:
 
- 
+powercfg /change standby-timeout-ac 0
 
--change timeout 
+powercfg /change standby-timeout-dc 0
 
-You can enter the below commands to do so, the equivalent of setting them to never: 
- 
+powercfg /change monitor-timeout-ac 0
 
-powercfg /change standby-timeout-ac 0 
+powercfg /change monitor-timeout-dc 0
 
-powercfg /change standby-timeout-dc 0 
+powercfg /change hibernate-timeout-ac 0
 
-powercfg /change monitor-timeout-ac 0 
+powercfg /change hibernate-timeout-dc 0
 
-powercfg /change monitor-timeout-dc 0 
+AC and DC determine \'on battery\' and \'plugged in\', while 0 disables
+these options.
 
-powercfg /change hibernate-timeout-ac 0 
 
-powercfg /change hibernate-timeout-dc 0 
+### getting to control panel display setting,
 
- 
- 
-AC and DC determine 'on battery' and 'plugged in', while 0 disables these options. 
-
--getting to control panel display setting, 
-
-Open win + r, enter       shell:::{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921} -Microsoft.Personalization\pageWallpaper 
+Open win + r, enter shell:::{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}
+-Microsoft.Personalization\\pageWallpaper
