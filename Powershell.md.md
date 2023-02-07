@@ -1,7 +1,14 @@
 # Powershell
+## Quick Scripts
 - Get version
 ```powershell
 $PSVersionTable
+```
+
+- rename and expand zip
+```powershell
+Rename-Item .\Ubuntu.appx .\Ubuntu.zip
+Expand-Archive .\Ubuntu.zip .\Ubuntu
 ```
 
 ## Get execution policy
