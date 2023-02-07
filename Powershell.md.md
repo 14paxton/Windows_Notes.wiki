@@ -11,6 +11,13 @@ Rename-Item .\Ubuntu.appx .\Ubuntu.zip
 Expand-Archive .\Ubuntu.zip .\Ubuntu
 ```
 
+- execute
+```powershell
+Start-Process test.exe
+#or
+Invoke-Expression -Command "path...test.exe"
+```
+
 ## Get execution policy
 ```
  Get-ExecutionPolicy. If it returns Restricted, then run Set-ExecutionPolicy AllSigned or Set-ExecutionPolicy Bypass -Scope Process
