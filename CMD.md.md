@@ -1,4 +1,4 @@
-#CMD
+# CMD
 
 ###   Check time 
       - echo %date% %time% & tzutil /g
