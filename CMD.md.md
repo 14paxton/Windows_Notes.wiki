@@ -1,14 +1,4 @@
-**[C:\\Users\\bpaxton\\AppData\\Local\\Packages\\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\\LocalState\\rootfs]{.underline}**
-
-**[Ubuntu for windows path]{.underline}**
-
-**[https://docs.microsoft.com/en-us/windows/wsl/reference]{.underline}**
-
-[\\\\wsl\$\\Ubuntu\\home\\bpaxton](file:///\\wsl$\Ubuntu\home\bpaxton)
-
-C:\\Users\\bpaxton\\AppData\\Local\\Microsoft\\WindowsApps\\ubuntu.exe
-
-wsl.exe \--distribution Ubuntu
+#CMD
 
 ###   Check time 
       - echo %date% %time% & tzutil /g
