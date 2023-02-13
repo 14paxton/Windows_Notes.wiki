@@ -1,6 +1,7 @@
 # [WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
-[Ubuntu for windows](https://docs.microsoft.com/en-us/windows/wsl/reference)
-[Install](https://docs.microsoft.com/en-gb/windows/wsl/install-win10)
+  [Ubuntu for windows](https://docs.microsoft.com/en-us/windows/wsl/reference)
+
+  [Install](https://docs.microsoft.com/en-gb/windows/wsl/install-win10)
 
 ***
 
