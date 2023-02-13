@@ -1,4 +1,16 @@
 # Powershell
+  -- [Releases](https://github.com/PowerShell/PowerShell/releases)
+```bash
+# Update PowerShell using Windows Package Manager (winget)
+winget upgrade Microsoft.PowerShell
+# You also can install PowerShell by using below command via winget
+winget install Microsoft.PowerShell
+```
+[winget in Microsoft Docs](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+[winget in GitHub repository](https://github.com/microsoft/winget-cli)
+
+***
+
 ## Quick Scripts
 ### - Get version
 ```powershell
