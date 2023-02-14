@@ -10,6 +10,27 @@ winget install Microsoft.PowerShell
 [winget in GitHub repository](https://github.com/microsoft/winget-cli)
 
 ***
+# Environment
+2
+
+
+There are 3 scopes of what is called Environment Variables:
+
+[System.EnvironmentVariableTarget]::Machine
+[System.EnvironmentVariableTarget]::User
+[System.EnvironmentVariableTarget]::Process
+To get list of variables, you can use
+
+[System.Environment]::GetEnvironmentVariables($scope)
+[System.Environment]::GetEnvironmentVariables() # This will mix all scopes in one output
+To set variable, you can use
+
+[System.Environment]::SetEnvironmentVariable($varName, $varValue, $scope)
+If $scope is Machine or User, it will try to store data, otherwise it will trow an exception.
+
+$Env: is actually a virtual PowerShell drive and environment variables are items on it. There is a special provider Get-PSProvider -PSProvider Environment that implements this method of accessing to environment in powershell.
+
+You can run Get-ChildItem -Path 'Env:\' and this is exactly the same as [System.Environment]::GetEnvironmentVariables() without specifying scope.
 
 ## Quick Scripts
 ### - Get version
