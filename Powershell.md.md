@@ -78,7 +78,8 @@ wsl
 ```
 
 ## Package Managers
-### [Winget](https://github.com/winget-run)
+### [WingetCLI](https://github.com/microsoft/winget-cli)
+> [WingetRun](https://github.com/winget-run)
 
 ***
 
