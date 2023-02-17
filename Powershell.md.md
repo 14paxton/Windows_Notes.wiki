@@ -1,10 +1,35 @@
 # Powershell
+  -- [Install](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.3)
+By default the package is installed to $env:ProgramFiles\PowerShell\<version>
+You can launch PowerShell via the Start Menu or $env:ProgramFiles\PowerShell\<version>\pwsh.exe
+
+     Note
+
+PowerShell 7.3 installs to a new directory and runs side-by-side with Windows PowerShell 5.1. PowerShell 7.3 is an in-place upgrade that replaces PowerShell 7.0 and lower.
+
+PowerShell 7.3 is installed to $env:ProgramFiles\PowerShell\7
+The $env:ProgramFiles\PowerShell\7 folder is added to $env:PATH
+Folders for previously released versions are deleted
+---
+
+```powershell
+dotnet tool install --global PowerShell
+```
+
+```powershell
+msiexec.exe /package PowerShell-7.3.2-win-x64.msi /quiet ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=1 ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=1 ENABLE_PSREMOTING=1 REGISTER_MANIFEST=1 USE_MU=1 ENABLE_MU=1 ADD_PATH=1
+```
+
   -- [Releases](https://github.com/PowerShell/PowerShell/releases)
 ```bash
 # Update PowerShell using Windows Package Manager (winget)
 winget upgrade Microsoft.PowerShell
 # You also can install PowerShell by using below command via winget
 winget install Microsoft.PowerShell
+```
+  -- update
+```powershell
+msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ```
 [winget in Microsoft Docs](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
 [winget in GitHub repository](https://github.com/microsoft/winget-cli)
