@@ -81,6 +81,12 @@ wsl
 ### [WingetCLI](https://github.com/microsoft/winget-cli)
 > [WingetRun](https://github.com/winget-run)
 
+> [Logitech Package Repo](https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/UnifyingSoftware)
+>> install ex.
+```powershell
+winget install --id Logitech.UnifyingSoftware --force --accept-package-agreements --accept-source-agreements -h -l "C:\Users\Brandon003842\LogiTech"
+```
+
 ***
 
 ### Chocolatey
