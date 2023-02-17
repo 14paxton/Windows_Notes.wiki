@@ -86,7 +86,11 @@ wsl
 ```powershell
 winget install --id Logitech.UnifyingSoftware --force --accept-package-agreements --accept-source-agreements -h -l "C:\Users\Brandon003842\LogiTech"
 ```
-
+#### Quick Scripts
+- Upgrade
+```bash
+winget upgrade --all --include-unknown
+```
 ***
 
 ### Chocolatey
