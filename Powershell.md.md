@@ -76,3 +76,11 @@ wslconfig /l
 ```powershell
 wsl
 ```
+
+## Package Managers
+### [Winget](https://github.com/winget-run)
+
+***
+
+### Chocolatey
+> install using nuget
