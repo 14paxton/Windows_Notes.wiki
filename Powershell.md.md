@@ -85,6 +85,7 @@ wsl
 ## Package Managers
 ### [WingetCLI](https://github.com/microsoft/winget-cli)
 > [WingetRun](https://github.com/winget-run)
+> [Customize Settings](https://github.com/microsoft/winget-cli/blob/master/doc/Settings.md)
 
 > [Logitech Package Repo](https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/UnifyingSoftware)
 >> install ex.
