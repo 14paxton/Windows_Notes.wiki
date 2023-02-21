@@ -36,10 +36,12 @@ winget install Microsoft.PowerShell
 ```powershell
 msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ```
+
 - [winget in Microsoft Docs](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
 - [winget in GitHub repository](https://github.com/microsoft/winget-cli)
 
 ***
+
 # Environment
 > There are 3 scopes of what is called Environment Variables:
 ```[System.EnvironmentVariableTarget]::Machine```
@@ -71,13 +73,18 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ---
 ---
 
-```$Env:```
+- ```$Env:```
+
 > is actually a virtual PowerShell drive and environment variables are items on it. There is a special provider Get-PSProvider -PSProvider Environment
 > that implements this method of accessing to environment in powershell.
+
+***
 
 > You can run '''Get-ChildItem -Path 'Env:\''''
 > and this is exactly the same as ```[System.Environment]::GetEnvironmentVariables()```
 > without specifying scope.
+
+***
 
 ## Quick Scripts
 ### - Get version
@@ -102,11 +109,11 @@ Start-Process test.exe
 #or
 Invoke-Expression -Command "path...test.exe"
 ```
-### - set env variable
+### set env variable
 ```powershell
 $env:AZURE_RESOURCE_GROUP = 'MyTestResourceGroup'
 ```
-#### -- set env variable persistently
+#### set env variable persistently
 ```powershell
 [System.Environment]::SetEnvironmentVariable('ResourceGroup','AZ_Resource_Group')
 ```
@@ -131,19 +138,24 @@ wsl
 
 ## Package Managers
 ### [WingetCLI](https://github.com/microsoft/winget-cli)
-> [WingetRun](https://github.com/winget-run)
-> [Customize Settings](https://github.com/microsoft/winget-cli/blob/master/doc/Settings.md)
+- [WingetRun](https://github.com/winget-run)
+- [Customize Settings](https://github.com/microsoft/winget-cli/blob/master/doc/Settings.md)
 
 > [Logitech Package Repo](https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/Logitech/UnifyingSoftware)
 >> install ex.
+
 ```powershell
 winget install --id Logitech.UnifyingSoftware --force --accept-package-agreements --accept-source-agreements -h -l "C:\Users\Brandon003842\LogiTech"
 ```
+
+--- 
+
 #### Quick Scripts
 - Upgrade
 ```bash
 winget upgrade --all --include-unknown
 ```
+
 ***
 
 ### Chocolatey
