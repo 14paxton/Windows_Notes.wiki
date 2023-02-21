@@ -36,8 +36,8 @@ winget install Microsoft.PowerShell
 ```powershell
 msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ```
-[winget in Microsoft Docs](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
-[winget in GitHub repository](https://github.com/microsoft/winget-cli)
+- [winget in Microsoft Docs](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+- [winget in GitHub repository](https://github.com/microsoft/winget-cli)
 
 ***
 # Environment
