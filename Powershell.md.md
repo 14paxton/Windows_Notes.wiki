@@ -6,8 +6,8 @@
 
 - Note
 
-   ```PowerShell 7.3 installs to a new directory and runs side-by-side with Windows PowerShell 5.1.``` 
-   ```PowerShell 7.3 is an in-place upgrade that replaces PowerShell 7.0 and lower.```
+   > PowerShell 7.3 installs to a new directory and runs side-by-side with Windows PowerShell 5.1.
+   > PowerShell 7.3 is an in-place upgrade that replaces PowerShell 7.0 and lower.
 
 > PowerShell 7.3 is installed to ```$env:ProgramFiles\PowerShell\7```
 > The ```$env:ProgramFiles\PowerShell\7``` folder is added to ```$env:PATH```
