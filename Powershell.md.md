@@ -10,7 +10,7 @@
    ```PowerShell 7.3 is an in-place upgrade that replaces PowerShell 7.0 and lower.```
 
 > PowerShell 7.3 is installed to ```$env:ProgramFiles\PowerShell\7```
-> The ```$env:ProgramFiles\PowerShell\7`` folder is added to ```$env:PATH```
+> The ```$env:ProgramFiles\PowerShell\7``` folder is added to ```$env:PATH```
 > Folders for previously released versions are deleted
 
 ---
