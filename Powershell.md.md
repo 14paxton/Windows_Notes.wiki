@@ -39,22 +39,30 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 2
 
 
-There are 3 scopes of what is called Environment Variables:
-
+> There are 3 scopes of what is called Environment Variables:
 ```[System.EnvironmentVariableTarget]::Machine```
+
 ```[System.EnvironmentVariableTarget]::User```
+
 ```[System.EnvironmentVariableTarget]::Process```
-> To get list of variables, you can use
+
 ---
+
+> To get list of variables, you can use
 ```[System.Environment]::GetEnvironmentVariables($scope)```
+
 ```[System.Environment]::GetEnvironmentVariables() 
 # This will mix all scopes in one output
 ```
-> To set variable, you can use
 ---
 
+> To set variable, you can use
+
 ```[System.Environment]::SetEnvironmentVariable($varName, $varValue, $scope)```
-> If $scope is Machine or User, it will try to store data, otherwise it will trow an exception.
+---
+
+> If $scope is Machine or User, it will try to store data, otherwise it will throw an exception.
+---
 ---
 
 ```$Env:```
