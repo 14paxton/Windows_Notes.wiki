@@ -1,4 +1,3 @@
-# Powershell
 - [Install](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.3)
      
      > By default the package is installed to ```$env:ProgramFiles\PowerShell\<version>```
@@ -23,14 +22,17 @@ dotnet tool install --global PowerShell
 msiexec.exe /package PowerShell-7.3.2-win-x64.msi /quiet ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=1 ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=1 ENABLE_PSREMOTING=1 REGISTER_MANIFEST=1 USE_MU=1 ENABLE_MU=1 ADD_PATH=1
 ```
 
-  -- [Releases](https://github.com/PowerShell/PowerShell/releases)
-```bash
-# Update PowerShell using Windows Package Manager (winget)
+# [Releases](https://github.com/PowerShell/PowerShell/releases)
+## Update PowerShell using Windows Package Manager (winget)
+```powershell
 winget upgrade Microsoft.PowerShell
-# You also can install PowerShell by using below command via winget
+```
+## You also can install PowerShell by using below command via winget
+```powershell
 winget install Microsoft.PowerShell
 ```
-  -- update
+> update
+
 ```powershell
 msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ```
