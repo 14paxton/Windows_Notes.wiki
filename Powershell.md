@@ -87,6 +87,14 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 ***
 
 ## Quick Scripts
+### - get file http
+```bash
+Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
+```
+```bash
+wget "http://www.contoso.com" -outfile "file"
+```
+
 ### - Get version
 ```powershell
 $PSVersionTable
@@ -94,7 +102,9 @@ $PSVersionTable
 
 ### Run As Admin
 ```powershell
+
 if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) { Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" `"$args`"" -Verb RunAs; exit } Start-Process -FilePath 'C:\Users\Brandon003842\Downloads\ConnectUtility_2.30.9_Logitech.exe' -WorkingDirectory 'C:\Users\Brandon003842\LogiTech' -Verb RunAs
+
 ```
 
 ### rename and expand zip
