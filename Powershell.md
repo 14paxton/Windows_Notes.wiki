@@ -133,6 +133,12 @@ $env:AZURE_RESOURCE_GROUP = 'MyTestResourceGroup'
  Get-ExecutionPolicy. If it returns Restricted, then run Set-ExecutionPolicy AllSigned or Set-ExecutionPolicy Bypass -Scope Process
 ```
 
+# search piped string
+```bash
+Select-String -Path "Users\*.csv" -Pattern "Joe"
+
+```
+
 *** 
 
 ## WSL
