@@ -119,24 +119,35 @@ Start-Process test.exe
 #or
 Invoke-Expression -Command "path...test.exe"
 ```
-### set env variable
+### - set env variable
 ```powershell
 $env:AZURE_RESOURCE_GROUP = 'MyTestResourceGroup'
 ```
-#### set env variable persistently
+#### -- set env variable persistently
 ```powershell
 [System.Environment]::SetEnvironmentVariable('ResourceGroup','AZ_Resource_Group')
 ```
 
-## Get execution policy
+### Get execution policy
 ```
  Get-ExecutionPolicy. If it returns Restricted, then run Set-ExecutionPolicy AllSigned or Set-ExecutionPolicy Bypass -Scope Process
 ```
 
-# search piped string
+### search piped string
 ```bash
 Select-String -Path "Users\*.csv" -Pattern "Joe"
 
+```
+
+### download file from web
+```powershell
+$WebClient = New-Object System.Net.WebClient
+$WebClient.DownloadFile("https://www.contoso.com/file","C:\path\file")
+```
+
+#### - invoke-WebRequest
+```powershell
+Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 ```
 
 *** 
