@@ -86,8 +86,8 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 
 ***
 
-## Quick Scripts
-### - get file http
+# Quick Scripts
+## - get file http
 ```bash
 Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 ```
@@ -95,59 +95,73 @@ Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 wget "http://www.contoso.com" -outfile "file"
 ```
 
-### - Get version
+## - Get version
 ```powershell
 $PSVersionTable
 ```
 
-### Run As Admin
+## Run As Admin
 ```powershell
 
 if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) { Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" `"$args`"" -Verb RunAs; exit } Start-Process -FilePath 'C:\Users\Brandon003842\Downloads\ConnectUtility_2.30.9_Logitech.exe' -WorkingDirectory 'C:\Users\Brandon003842\LogiTech' -Verb RunAs
 
 ```
 
-### rename and expand zip
+## rename and expand zip
 ```powershell
 Rename-Item .\Ubuntu.appx .\Ubuntu.zip
 Expand-Archive .\Ubuntu.zip .\Ubuntu
 ```
 
-### - execute
+## - execute
 ```powershell
 Start-Process test.exe
 #or
 Invoke-Expression -Command "path...test.exe"
 ```
-### - set env variable
+## - set env variable
 ```powershell
 $env:AZURE_RESOURCE_GROUP = 'MyTestResourceGroup'
 ```
-#### -- set env variable persistently
+### -- set env variable persistently
 ```powershell
 [System.Environment]::SetEnvironmentVariable('ResourceGroup','AZ_Resource_Group')
 ```
 
-### Get execution policy
+## Get execution policy
 ```
  Get-ExecutionPolicy. If it returns Restricted, then run Set-ExecutionPolicy AllSigned or Set-ExecutionPolicy Bypass -Scope Process
 ```
 
-### search piped string
+## search piped string
 ```bash
 Select-String -Path "Users\*.csv" -Pattern "Joe"
 
 ```
 
-### download file from web
+## download file from web
 ```powershell
 $WebClient = New-Object System.Net.WebClient
 $WebClient.DownloadFile("https://www.contoso.com/file","C:\path\file")
 ```
 
-#### - invoke-WebRequest
+### - invoke-WebRequest
 ```powershell
 Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
+```
+
+## Don't Sleep
+```powershell
+ param($minutes = 900)
+ $myShell = New-Object -com "Wscript.Shell"
+ $start = 0
+ echo $start
+ for ($i = 0; $i -lt $minutes; $i++) {
+  $start += 1;
+  echo $start;
+  Start-Sleep -Seconds 30
+   $myShell.sendkeys(" ")
+ }
 ```
 
 *** 
