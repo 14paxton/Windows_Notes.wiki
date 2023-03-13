@@ -123,7 +123,7 @@ Invoke-Expression -Command "path...test.exe"
 ```powershell
 $env:AZURE_RESOURCE_GROUP = 'MyTestResourceGroup'
 ```
-### -- set env variable persistently
+- set env variable persistently
 ```powershell
 [System.Environment]::SetEnvironmentVariable('ResourceGroup','AZ_Resource_Group')
 ```
@@ -145,7 +145,7 @@ $WebClient = New-Object System.Net.WebClient
 $WebClient.DownloadFile("https://www.contoso.com/file","C:\path\file")
 ```
 
-### - invoke-WebRequest
+## - invoke-WebRequest
 ```powershell
 Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 ```
