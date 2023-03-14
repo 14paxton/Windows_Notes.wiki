@@ -166,18 +166,18 @@ Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 
 - or
 ```powershell
- Echo "Keep-alive with Scroll Lock..."\
- $WShell = New-Object -com "Wscript.Shell"\
- $start = 0\
- while ($true)\
- {\
- $start += 1;\
- echo $start;\
-   $WShell.sendkeys("{SCROLLLOCK}")\
-   Start-Sleep -Milliseconds 100\
-   $WShell.sendkeys("{SCROLLLOCK}")\
-   Start-Sleep -Seconds 100\
- }\
+ Echo "Keep-alive with Scroll Lock..."
+ $WShell = New-Object -com "Wscript.Shell"
+ $start = 0
+ while ($true)
+ {
+ $start += 1;
+ echo $start;
+   $WShell.sendkeys("{SCROLLLOCK}")
+   Start-Sleep -Milliseconds 100
+   $WShell.sendkeys("{SCROLLLOCK}")
+   Start-Sleep -Seconds 100
+ }
 ```
 
 *** 
