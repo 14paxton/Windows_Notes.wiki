@@ -16,10 +16,10 @@ Add-AppxPackage .\Ubuntu.appx
 - ps steps
 ```powershell
 # enable
-dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+```dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart```
 
 # enable virtual machine
-dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart```
 
 # use wsl2
 wsl --set-default-version 2
@@ -28,7 +28,8 @@ wsl --set-default-version 2
 *or
 - use run and enable ```windows subsystem for linux``` in windows features
 > win + R
-        optionalfeatures.exe
+
+```optionalfeatures.exe``
 
 
 ## install linux distro
@@ -42,24 +43,27 @@ wsl --set-default-version 2
 - Kali: https://aka.ms/wsl-kali-linux
 
 ### Go to a folder where you would like to download the distro
-cd <somefolder>
+```cd <somefolder>```
  
 ### Download Ubuntu 20.04
-Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu.appx -UseBasicParsing
+```Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu.appx -UseBasicParsing```
  
 ### install downloaded *.appx file
-Add-AppxPackage .\Ubuntu.appx
+```Add-AppxPackage .\Ubuntu.appx```
  
 
 > execute in cmd prompt
-      PS E:\distro\ubunu> ubuntu2004.exe
+
+```PS E:\distro\ubunu> ubuntu2004.exe```
+
 
 ```wsl --list --verbos```
 
 ```wsl --list --all```
 
 > convert ubuntu on wsl 1 to wsl 2
-            wsl --set-version Ubuntu-20.04 2
+
+```wsl --set-version Ubuntu-20.04 2```
 
 
 ***
