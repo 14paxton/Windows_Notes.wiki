@@ -29,7 +29,7 @@ wsl --set-default-version 2
 - use run and enable ```windows subsystem for linux``` in windows features
 > win + R
 
-```optionalfeatures.exe``
+```optionalfeatures.exe```
 
 
 ## install linux distro
@@ -65,7 +65,14 @@ wsl --set-default-version 2
 
 ```wsl --set-version Ubuntu-20.04 2```
 
+### restart
+```Restart-Service LxssManager```
 
+or
+```
+wsl --terminate [YourDistroName]
+wsl --shutdown
+```
 ***
 
 ## Quick Scripts
