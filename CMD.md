@@ -1,6 +1,25 @@
 # CMD
 
-##  Check time 
+## Quick Scripts
+### XCopy
+```cmd
+#/y	Suppresses prompting to confirm that you want to overwrite an existing destination file.
+# /q	Suppresses the display of xcopy messages.
+# /s	Copies directories and subdirectories, unless they are empty. If you omit /s, xcopy works within a single directory.
+#/i	If source is a directory or contains wildcards and destination does not exist, xcopy assumes destination specifies a directory name and creates a new directory. Then, xcopy copies all specified files into the new directory. By default, xcopy prompts you to specify whether destination is a file or a directory.
+# /r	Copies read-only files.
+# /c	Ignores errors.
+#/e	Copies all subdirectories, even if they are empty. Use /e with the /s and /t command-line options.
+# /h	Copies files with hidden and system file attributes. By default, xcopy does not copy hidden or system files
+# /j	Copies files without buffering. Recommended for very large files. This parameter was added in Windows Server 2008 R2.
+
+cd "C:\Users\%USERNAME%\source\repos\GitHub\Veridian";
+git pull
+#xcopy "C:\Users\%USERNAME%\source\repos\GitHub\Veridian\Google\Default\*" "C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default\"/y /q /s /i /r
+xcopy "C:\Users\%USERNAME%\source\repos\GitHub\Veridian\Google\Default" "C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default"/y /q /s /i /r /c /e /j
+```
+
+###  Check time 
 ```
         echo %date% %time% & tzutil /g
 ```
@@ -9,13 +28,13 @@
 > "Central Standard Time"
 
 
-##  Force delete
+###  Force delete
 
 ```
       RMDIR /S /Q
 ```
 
-##    Change TimeZone
+###    Change TimeZone
 
 -   check timezone 
             tzutil /g
@@ -26,15 +45,15 @@
 -   set timezone 
             tzutil /s
 
-##  Create symbolic link
+###  Create symbolic link
 
 -   mklink /D \"E:\\Path\\newFolder\" \"F:\\folderIwantToLinkFrom\"
 
-##   Get WIFI password
+###   Get WIFI password
 ```cmd
          netsh wlan show profile ALLO1D67CF_5G key=clear
 ``` 
-## power managment
+### power managment
 -   Power saver:
 ```
     powercfg -duplicatescheme a1841308-3541-4fab-bc81-f71556f20b4a
