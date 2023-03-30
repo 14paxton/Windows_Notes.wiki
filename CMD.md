@@ -19,6 +19,11 @@ git pull
 xcopy "C:\Users\%USERNAME%\source\repos\GitHub\Veridian\Google\Default" "C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default"/y /q /s /i /r /c /e /j
 ```
 
+### run msi for only current user
+From an elevated process call ```msiexec /jm foo.msi ``` to perform an advertisement.  This blesses the package. 
+
+From a standard user process call ``` msiexec /I foo.msi REBOOT=R /qb``` and this will start the installation off as the user but elevate seamlessly as needed.
+
 ###  Check time 
 ```
         echo %date% %time% & tzutil /g
