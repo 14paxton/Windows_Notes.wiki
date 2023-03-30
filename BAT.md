@@ -1,5 +1,4 @@
-# Bat
-## Tips
+# Tips
 @echo: This parameter will allow you to view your working script in the command prompt. This parameter is useful for viewing your working code. If any issues arise from the batch file, you will be able to view the issues associated with your script using the echo function. Adding a following off to this parameter will allow you to quickly close your script after it has finished.
 
 - cls: Clears your command prompt, best used when extraneous code can make what you're accessing had to find.
