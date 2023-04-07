@@ -78,28 +78,3 @@ From a standard user process call ``` msiexec /I foo.msi REBOOT=R /qb``` and thi
 ```
        powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
 ```
-## change timeout
-
-- You can enter the below commands to do so, the equivalent of setting them to never:
-
-> powercfg /change standby-timeout-ac 0
-
-> powercfg /change standby-timeout-dc 0
-
-> powercfg /change monitor-timeout-ac 0
-
-> powercfg /change monitor-timeout-dc 0
-
-> powercfg /change hibernate-timeout-ac 0
-
-> powercfg /change hibernate-timeout-dc 0
-
-
-AC and DC determine \'on battery\' and \'plugged in\', while 0 disables
-these options.
-***
-
-## getting to control panel display setting,
-
-### Microsoft.Personalization\\pageWallpaper
-> Open win + r, enter shell:::{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}
