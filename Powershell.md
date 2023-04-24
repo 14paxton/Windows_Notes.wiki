@@ -86,7 +86,16 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 
 ***
 
-# Quick Scripts
+# Quick Scripts 
+
+## lock screen
+
+```powershell
+$xCmdString = {rundll32.exe user32.dll,LockWorkStation}
+
+Invoke-Command $xCmdString
+```
+
 ## - get file http
 ```bash
 Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
