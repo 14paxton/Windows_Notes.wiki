@@ -1,3 +1,4 @@
+# [PowerShell](https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/?view=powershell-7.3)
 - [Install](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.3)
      
      > By default the package is installed to ```$env:ProgramFiles\PowerShell\<version>```
@@ -86,6 +87,16 @@ msiexec.exe /fmu .\PowerShell-7.3.0-win-x64.msi USE_MU=1 ENABLE_MU=1
 
 ***
 
+## WSL
+- get list of distros
+```powershell
+wslconfig /l
+```
+
+- run wsl
+```powershell
+wsl
+```
 # Quick Scripts 
 
 ## lock screen
@@ -161,6 +172,121 @@ $WebClient.DownloadFile("https://www.contoso.com/file","C:\path\file")
 Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
 ```
 
+## foreach
+
+```powershell
+# Create an array of folders
+$folders = @('C:\Folder','C:\Program Files\Folder2','C:\Folder3')
+
+# Perform iteration to create the same file in each folder
+foreach ($i in $folders) {
+    Add-Content -Path "$i\SampleFile.txt" -Value "This is the content of the file"
+}
+```
+
+```shell
+$folders = @('C:\Folder','C:\Program Files\Folder2','C:\Folder3')
+$folders | ForEach-Object (Add-Content -Path "$_\SampleFile.txt" -Value "This is the content of the file")
+```
+
+```shell
+$folders = @('C:\Folder','C:\Program Files\Folder2','C:\Folder3')
+$folders.ForEach({
+	Add-Content -Path "$_\SampleFile.txt" -Value "This is the content of the file"
+})
+```
+
+### Creating a File in Each Sub-Folder in a Directory using the ForEach Statement
+
+```shell
+# Define the TOP-level folder
+$TOP_FOLDER = "C:\ARCHIVE_VOLUMES"
+
+# Get all sub folders recursively
+$Child_Folders = Get-ChildItem -Path $TOP_FOLDER -Recurse | Where-Object { $_.PSIsContainer -eq $true }
+
+# Create a text file in each sub-folder and add the current date/time as value.
+foreach ($foldername in $Child_Folders.FullName) {
+   (get-date -Format G) | Out-File -FilePath "$($foldername)\BackupState.txt" -Force
+}
+```
+
+> Using the Get-ChildItem cmdlet, you can confirm that the files were created or update inside each of the sub-folders.
+
+```shell
+Get-ChildItem -Recurse -Path C:\ARCHIVE_VOLUMES -Include backupstate.txt | Select-Object Fullname,CreationTime,LastWriteTime,Length
+```
+
+### Reading the Contents of each Text File in Sub-Directories
+
+```shell
+## Find all BackupState.txt files in C:\ARCHIVE_VOLUMES
+$files = Get-ChildItem -Recurse -Path C:\ARCHIVE_VOLUMES -Include 'BackupState.txt' | Select-Object DirectoryName,FullName
+
+## Read the contents of each file
+foreach ($file in $files) {
+    Write-Output ("$($file.DirectoryName) last backup time - " + (Get-Content $file.FullName))
+}
+```
+
+### Getting Services and Starting Them using the ForEach-Object CmdLet
+
+```shell
+## Get a list of automatic services that are stopped.
+$services = Get-Service | Where-Object {$.StartType -eq 'Automatic' -and $.Status -ne 'Running'}
+
+## Pass each service object to the pipeline and process them with the Foreach-Object cmdlet
+$services | ForEach-Object {
+    try {
+        Write-Host "Attempting to start '$($.DisplayName)'"
+        Start-Service -Name $.Name -ErrorAction STOP
+        Write-Host "SUCCESS: '$($.DisplayName)' has been started"
+    } catch {
+        Write-output "FAILED: $($.exception.message)"
+    }
+}
+```
+
+### Reading Data from CSV using the ForEach() Method
+
+```shell
+# Import list of Firstname and Lastname from CSV file
+$newUsers = Import-Csv -Path .\Employees.csv
+
+Add-Type -AssemblyName System.Web
+
+# Process the list
+$newUsers.foreach(
+    {
+        # Generate a random password
+        $password = [System.Web.Security.Membership]::GeneratePassword((Get-Random -Minimum 20 -Maximum 32), 3)
+        $secPw = ConvertTo-SecureString -String $password -AsPlainText -Force
+
+        # Formulate a username
+        $userName = '{0}{1}' -f $_.FirstName.Substring(0, 1), $_.LastName
+
+        # Build new user attributes
+        $NewUserParameters = @{
+            GivenName       = $_.FirstName
+            Surname         = $_.LastName
+            Name            = $userName
+            AccountPassword = $secPw
+        }
+
+        try {
+            New-AdUser @NewUserParameters -ErrorAction Stop
+            Write-Output "User '$($userName)' has been created."
+        }
+        catch {
+            Write-Output $_.Exception.Message
+        }
+    }
+)
+```
+
+
+
+
 ## Don't Sleep
 ```powershell
  param($minutes = 900)
@@ -191,18 +317,7 @@ Invoke-WebRequest -Uri "http://www.contoso.com" -OutFile "C:\path\file"
  }
 ```
 
-*** 
-
-## WSL
-- get list of distros
-```powershell
-wslconfig /l
-```
-
-- run wsl
-```powershell
-wsl
-```
+***
 
 # Basic Commands
 
