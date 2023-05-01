@@ -1,4 +1,13 @@
 # [PowerShell](https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/?view=powershell-7.3)
+
+- Run
+Just run
+
+> powershell core 7+
+``pwsh testscript_writefile.ps1```
+
+> OS powershell 5
+```powershell testscript_writefile.ps1```
 - [Install](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.3)
      
      > By default the package is installed to ```$env:ProgramFiles\PowerShell\<version>```
