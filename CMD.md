@@ -1,7 +1,40 @@
+---
+title:        CMD
+permalink:    Windows_Notes/CMD
+category:     Windows_Notes
+parent:       Windows_Notes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - windows_notes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # CMD
 
 ## Quick Scripts
+
 ### XCopy
+
 ```cmd
 #/y	Suppresses prompting to confirm that you want to overwrite an existing destination file.
 # /q	Suppresses the display of xcopy messages.
@@ -20,61 +53,71 @@ xcopy "C:\Users\%USERNAME%\source\repos\GitHub\Veridian\Google\Default" "C:\User
 ```
 
 ### run msi for only current user
-From an elevated process call ```msiexec /jm foo.msi ``` to perform an advertisement.  This blesses the package. 
+
+From an elevated process call ```msiexec /jm foo.msi ``` to perform an advertisement. This blesses the package.
 
 From a standard user process call ``` msiexec /I foo.msi REBOOT=R /qb``` and this will start the installation off as the user but elevate seamlessly as needed.
 
-###  Check time 
+### Check time
+
 ```
         echo %date% %time% & tzutil /g
 ```
 
--  output 
+- output
+
 > "Central Standard Time"
 
-
-###  Force delete
+### Force delete
 
 ```
       RMDIR /S /Q
 ```
 
-###    Change TimeZone
+### Change TimeZone
 
--   check timezone 
-            tzutil /g
+- check timezone
+  tzutil /g
 
--   list timezones 
-            tzutil /l
+- list timezones
+  tzutil /l
 
--   set timezone 
-            tzutil /s
+- set timezone
+  tzutil /s
 
-###  Create symbolic link
+### Create symbolic link
 
--   mklink /D \"E:\\Path\\newFolder\" \"F:\\folderIwantToLinkFrom\"
+- mklink /D \"E:\\Path\\newFolder\" \"F:\\folderIwantToLinkFrom\"
 
-###   Get WIFI password
+### Get WIFI password
+
 ```cmd
          netsh wlan show profile ALLO1D67CF_5G key=clear
 ``` 
+
 ### power managment
--   Power saver:
+
+- Power saver:
+
 ```
     powercfg -duplicatescheme a1841308-3541-4fab-bc81-f71556f20b4a
 ```
 
--   Balanced:\
+- Balanced:\
+
 ```
      powercfg -duplicatescheme 381b4222-f694-41f0-9685-ff5bb260df2e
 ```
- 
--   High Performance:\
+
+- High Performance:\
+
 ```
       powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 ```
--   Ultimate Performance (available since Windows 10 April 2018
-    Update):\
+
+- Ultimate Performance (available since Windows 10 April 2018
+  Update):\
+
 ```
        powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
 ```

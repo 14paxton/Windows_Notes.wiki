@@ -1,4 +1,36 @@
+---
+title:        BAT
+permalink:    Windows_Notes/BAT
+category:     Windows_Notes
+parent:       Windows_Notes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - windows_notes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # Tips
+
 @echo: This parameter will allow you to view your working script in the command prompt. This parameter is useful for viewing your working code. If any issues arise from the batch file, you will be able to view the issues associated with your script using the echo function. Adding a following off to this parameter will allow you to quickly close your script after it has finished.
 
 - cls: Clears your command prompt, best used when extraneous code can make what you're accessing had to find.
@@ -9,5 +41,3 @@
 - start "" [website]: Will head to a website of your choice using your default web browser.
 - ipconfig: This is a classic command prompt parameter that releases information concerning network information. This information includes MAC addresses, IP addresses, and sub-net masks.
 - ping: Pings an IP address, sending data packets through server routes to gauge their location and latency (response time).
-
-

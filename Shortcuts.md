@@ -1,4 +1,36 @@
+---
+title:        Shortcuts
+permalink:    Windows_Notes/Shortcuts
+category:     Windows_Notes
+parent:       Windows_Notes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - windows_notes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # Keys - Operation
+
 - Win + Left - Position a window on the left half of the screen
 
 - Win + Right - Position a window on the right half of the screen
